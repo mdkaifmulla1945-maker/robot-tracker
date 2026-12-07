@@ -1,0 +1,6 @@
+myenv/
+opencv_env/
+venv/
+__pycache__/
+*.pyc
+.env
