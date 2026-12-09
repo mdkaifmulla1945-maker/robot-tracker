@@ -1,39 +1,29 @@
-battery = float(input("battery of the bot:"))
-speed = float(input("spped of the bot:"))
-distance= float(input("the distance traveled:"))
-angle = float(input("the angle of direction:"))
-
-def direction():
- if angle == 90:
-  print("bot is moving forward")
- elif angle > 90:
-    print ("bot is moving right")
- else: 
-  print("moving left")  
+import math
 
 
-def batteryalert():
- if battery <= 20:
-   print("low power need charge")
- elif battery <= 50:
-   print("mid battery level")
- else: 
-  print("full mode on")
+x = float(input("enter the cordinate of X:"))
+y = float(input("enter the coordinate of Y:"))
+speed =float(input("Enter the value of Speed:  m/s"))
+distance = float(input("Enter the distance travelled: m"))
+direction =float(input("Enter the direction of robot: deg"))
 
+radian = math.radians(direction)
 
+x_mov = distance * math.cos(radian)
+y_mov = distance * math.sin(radian)
 
-def time_travelled():
-    if speed <= 0:
-        print("Robot is not moving")
-        return
+x_final = x + x_mov
+y_final = y + y_mov
 
+if speed <= 0:
+    print("Invalid speed: Robot cannot move")
+else:
     time = distance / speed
+    print(f"Travel time: {time:.2f} seconds")
 
-    print(f"Time taken to travel {distance} metres: {time:.2f} seconds")
+
+print("Final X:", round(x_final, 2))
+print("Final Y:", round(y_final, 2))
 
 
-time_travelled()
-batteryalert()
-direction()
- 
 
