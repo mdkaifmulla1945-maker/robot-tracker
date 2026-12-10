@@ -7,13 +7,17 @@ speed =float(input("Enter the value of Speed:  m/s"))
 distance = float(input("Enter the distance travelled: m"))
 direction =float(input("Enter the direction of robot: deg"))
 
-
+    
 if speed <= 0:
     print("Invalid speed: Enter a value greater than 0")
 
 elif distance < 0:
     print("Invalid distance: Enter a value of 0 or more")
 
+elif direction < 0 or direction > 360:
+    print("Invalid direction: Enter a value in range 0 or 360")
+
+   
 else:
      print("Valid inputs. Robot can move.")
 
